@@ -1,11 +1,27 @@
 # 🍎 Il Melo Fisico
 
-Simulazione fisica di un melo in canvas 2D: rami elastici, mele che si staccano,
-animali che si posano sui rami, vento e lanci.
+Lo stesso identico prompt — «una simulazione fisica di un melo» — dato a modelli
+e configurazioni diverse, per vedere cosa cambia nel risultato.
 
-Nessuna dipendenza: HTML, CSS e quattro file JavaScript. Apri `index.html` e basta.
+**Le prove si guardano qui: https://m0s4ik.github.io/melo/**
 
-## Comandi
+Ogni prova sta in una cartella il cui nome dice come è stata generata:
+data, modello, quantizzazione, configurazione del runtime.
+
+| prova | durata | esito |
+|---|---|---|
+| [`2026-12-11-qwen4-35b-a3b-ud-iq4_xs-effort-high`](2026-12-11-qwen4-35b-a3b-ud-iq4_xs-effort-high/) | 1 h 49 min | albero stabile, banco di prova scritto dal modello |
+
+## Regola
+
+I file dentro le cartelle delle prove sono **esattamente come il modello li ha scritti**.
+Non vengono corretti a mano, nemmeno quando il difetto è evidente: altrimenti il
+confronto non vale più niente. L'unica pagina scritta da una persona è l'indice in root.
+
+## Il compito
+
+Simulazione in canvas 2D: rami elastici, mele che si staccano, animali che si posano
+sui rami, vento, lanci. Nessuna dipendenza esterna.
 
 | tasto | azione |
 |---|---|
@@ -14,11 +30,5 @@ Nessuna dipendenza: HTML, CSS e quattro file JavaScript. Apri `index.html` e bas
 | `W` | vento |
 | `R` | ricostruisci l'albero |
 
-Si possono anche trascinare i rami con il mouse e aggiungere uccello, scoiattolo o gatto.
-
-## Com'è nato
-
-Scritto interamente da **Qwen4-35B-A3B** (quantizzazione Unsloth Dynamic UD-IQ4_XS)
-girato in locale su Strata, come banco di prova per misurare le capacità del modello
-su un compito lungo e agentico. `test_physics.js` è il banco di prova che il modello
-si è scritto da solo per trovare i propri bug: `node test_physics.js`.
+Dove la prova include un banco di prova scritto dal modello, si esegue con
+`node test_physics.js` dentro la cartella della prova.

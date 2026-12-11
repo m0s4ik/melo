@@ -1,42 +1,57 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>🍎 Il Melo Fisico</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Melo Fisico — prove</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0 auto; padding: 2.5rem 1.25rem 4rem; max-width: 52rem;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: Canvas; color: CanvasText;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  .sub { opacity: .7; margin: 0 0 2.5rem; }
+  .prova {
+    border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+    border-radius: 10px; padding: 1.25rem 1.4rem; margin-bottom: 1.25rem;
+  }
+  .prova h2 { font-size: 1.1rem; margin: 0 0 .9rem; }
+  .prova h2 a { color: inherit; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.2rem; margin: 0; font-size: .92rem; }
+  dt { opacity: .6; }
+  dd { margin: 0; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
+  footer { margin-top: 3rem; font-size: .85rem; opacity: .6; }
+  a { color: #0969da; }
+  @media (prefers-color-scheme: dark) { a { color: #6cb6ff; } }
+</style>
 </head>
 <body>
-  <canvas id="scene"></canvas>
 
-  <div id="ui">
-    <div id="stats">
-      🍎 <span id="stat-apples">0</span>
-      · cadute <span id="stat-fallen">0</span>
-      · carico <span id="stat-load">0 kg</span>
-      · vento <span id="stat-wind">zero</span>
-    </div>
+<h1>🍎 Il Melo Fisico</h1>
+<p class="sub">Lo stesso identico prompt dato a modelli e configurazioni diverse, per vedere cosa cambia.</p>
 
-    <div id="controls">
-      <button id="btn-shake" title="Scuoti l'albero (S)">🌳 Scuoti!</button>
-      <button id="btn-throw" title="Modalità lancio: trascina per mirare (T)">🪨 Lancio</button>
-      <span class="sep"></span>
-      <button id="btn-bird" title="Aggiungi un uccello">🐦 Uccello</button>
-      <button id="btn-squirrel" title="Aggiungi uno scoiattolo">🐿️ Scoiattolo</button>
-      <button id="btn-cat" title="Aggiungi un gatto">🐈 Gatto</button>
-      <span class="sep"></span>
-      <button id="btn-wind" title="Attiva/disattiva il vento (W)">💨 Vento</button>
-      <button id="btn-reset" title="Ricostruisci l'albero (R)">↺ Reset</button>
-    </div>
+<div class="prova">
+  <h2><a href="2026-12-11-qwen4-35b-a3b-ud-iq4_xs-effort-high/">Qwen4-35B-A3B · UD-IQ4_XS · effort high</a></h2>
+  <dl>
+    <dt>Data</dt><dd>11 dicembre 2026</dd>
+    <dt>Modello</dt><dd>Qwen4-35B-A3B (MoE, 35B totali, 3B attivi per token)</dd>
+    <dt>Quantizzazione</dt><dd>Unsloth Dynamic UD-IQ4_XS (GGUF)</dd>
+    <dt>Runtime</dt><dd>Strata 0.2.29 (engine 0.1.77), <code>--effort high</code></dd>
+    <dt>Client</dt><dd>pi 1.9.1 — contesto 65.536, output max 16.384</dd>
+    <dt>Hardware</dt><dd>RTX 4090 Laptop 16 GB · 31 GB DDR5 · esperti letti da SSD (RAM insufficiente per l'arena)</dd>
+    <dt>Durata</dt><dd>1 h 49 min</dd>
+    <dt>Strumenti usati</dt><dd>137 comandi, 66 modifiche, 34 file scritti, 40 letture</dd>
+    <dt>Esito</dt><dd>Albero stabile. Si è scritto un banco di prova (<code>test_physics.js</code>, 7 scenari) e l'ha usato per trovare i propri bug. Noto: il pulsante «Scuoti» non stacca mele nella pagina, mentre nel banco di prova sì.</dd>
+  </dl>
+</div>
 
-    <div id="hint">
-      🖱️ trascina i rami · T = lancio (trascina per mirare) · S = scuoti · W = vento · R = reset
-    </div>
-  </div>
+<footer>
+  I file di ogni prova sono esattamente come il modello li ha scritti: non sono stati corretti a mano.
+  Questa pagina indice è l'unica scritta da una persona.
+</footer>
 
-  <script src="js/physics.js"></script>
-  <script src="js/tree.js"></script>
-  <script src="js/actors.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

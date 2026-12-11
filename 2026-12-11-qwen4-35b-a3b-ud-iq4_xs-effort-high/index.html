@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🍎 Il Melo Fisico</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="ui">
+    <div id="stats">
+      🍎 <span id="stat-apples">0</span>
+      · cadute <span id="stat-fallen">0</span>
+      · carico <span id="stat-load">0 kg</span>
+      · vento <span id="stat-wind">zero</span>
+    </div>
+
+    <div id="controls">
+      <button id="btn-shake" title="Scuoti l'albero (S)">🌳 Scuoti!</button>
+      <button id="btn-throw" title="Modalità lancio: trascina per mirare (T)">🪨 Lancio</button>
+      <span class="sep"></span>
+      <button id="btn-bird" title="Aggiungi un uccello">🐦 Uccello</button>
+      <button id="btn-squirrel" title="Aggiungi uno scoiattolo">🐿️ Scoiattolo</button>
+      <button id="btn-cat" title="Aggiungi un gatto">🐈 Gatto</button>
+      <span class="sep"></span>
+      <button id="btn-wind" title="Attiva/disattiva il vento (W)">💨 Vento</button>
+      <button id="btn-reset" title="Ricostruisci l'albero (R)">↺ Reset</button>
+    </div>
+
+    <div id="hint">
+      🖱️ trascina i rami · T = lancio (trascina per mirare) · S = scuoti · W = vento · R = reset
+    </div>
+  </div>
+
+  <script src="js/physics.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/actors.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
